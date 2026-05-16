@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MMO-GS</title>
+    <link rel="icon" href="data:," />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+          theme: {
+            screens: {
+              tablet: "720px",
+              desktop: "992px",
+              wide: "1440px",
+            },
+            extend: {
+              colors: {
+                brand: "#90cc61",
+                ink: "#333333",
+                coal: "#202226",
+                smoke: "#f8f9f8",
+              },
+              fontFamily: {
+                sans: [
+                  "SF Compact Display",
+                  "SF Pro Display",
+                  "Inter",
+                  "Segoe UI",
+                  "Arial",
+                  "sans-serif",
+                ],
+              },
+              boxShadow: {
+                soft: "0 60px 100px rgba(4, 4, 4, 0.04)",
+                card: "0 28px 70px rgba(4, 4, 4, 0.08)",
+              },
+            },
+          },
+      };
+    </script>
+    <style>
+      body {
+        min-width: 320px;
+        background: #ffffff;
+      }
+
+      .hero-bg {
+        background-image:
+          linear-gradient(180deg, rgba(25, 26, 28, 0.55), rgba(25, 26, 28, 0) 42%, #191a1c 100%),
+          linear-gradient(90deg, rgba(25, 26, 28, 0.78), rgba(25, 26, 28, 0.2) 55%, rgba(25, 26, 28, 0.55)),
+          url("assets/hero-bg.jpg");
+        background-position: center;
+        background-size: cover;
+      }
+
+      .hero-bg::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        z-index: 1;
+        height: 190px;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(25, 26, 28, 0), #191a1c 88%);
+      }
+
+      .hero-character {
+        filter: drop-shadow(0 36px 70px rgba(0, 0, 0, 0.28));
+        -webkit-mask-image:
+          linear-gradient(90deg, #000 0 82%, rgba(0, 0, 0, 0.76) 91%, transparent 100%),
+          linear-gradient(180deg, #000 0 82%, rgba(0, 0, 0, 0.72) 92%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image:
+          linear-gradient(90deg, #000 0 82%, rgba(0, 0, 0, 0.76) 91%, transparent 100%),
+          linear-gradient(180deg, #000 0 82%, rgba(0, 0, 0, 0.72) 92%, transparent 100%);
+        mask-composite: intersect;
+      }
+
+      @media (max-width: 719px) {
+        .hero-bg {
+          background-image:
+            linear-gradient(180deg, rgba(25, 26, 28, 0.42), rgba(25, 26, 28, 0) 48%, #191a1c 100%),
+            linear-gradient(90deg, rgba(25, 26, 28, 0.92), rgba(25, 26, 28, 0.58) 64%, rgba(25, 26, 28, 0.72)),
+            url("assets/hero-bg.jpg");
+        }
+      }
+
+      @media (min-width: 1600px) {
+        .hero-character {
+          top: 132px !important;
+          right: -44px !important;
+          width: min(820px, 46vw) !important;
+          opacity: 0.94;
+        }
+      }
+
+      .why-bg {
+        background-image:
+          linear-gradient(90deg, rgba(18, 24, 22, 0.95), rgba(18, 24, 22, 0.8)),
+          url("assets/service-pvp-bg.jpg");
+        background-position: center;
+        background-size: cover;
+      }
+
+      .rings-bg {
+        background-image:
+          radial-gradient(circle at 50% 50%, transparent 0 210px, rgba(144, 204, 97, 0.35) 211px 212px, transparent 213px),
+          radial-gradient(circle at 50% 50%, transparent 0 420px, rgba(144, 204, 97, 0.22) 421px 422px, transparent 423px);
+      }
+
+      .scrollbar-none {
+        scrollbar-width: none;
+      }
+
+      .scrollbar-none::-webkit-scrollbar {
+        display: none;
+      }
+
+      .header-dot {
+        display: inline-flex;
+        width: 16px;
+        height: 16px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: #90cc61;
+        color: #202226;
+        font-size: 10px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .header-avatar {
+        position: relative;
+        display: inline-flex;
+        width: 22px;
+        height: 22px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #8f4a3a, #d8b078);
+        color: #ffffff;
+        font-size: 9px;
+        font-weight: 900;
+      }
+
+      .header-avatar::after {
+        content: "";
+        position: absolute;
+        right: -1px;
+        bottom: 1px;
+        width: 7px;
+        height: 7px;
+        border: 1px solid #16181b;
+        border-radius: 999px;
+        background: #e11d48;
+      }
+
+      .chevron {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg) translateY(-2px);
+      }
+
+      .search-icon {
+        position: relative;
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.55);
+        border-radius: 999px;
+      }
+
+      .search-icon::after {
+        content: "";
+        position: absolute;
+        right: -6px;
+        bottom: -3px;
+        width: 8px;
+        height: 2px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.55);
+        transform: rotate(45deg);
+      }
+
+      .cart-bag {
+        position: relative;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #ffffff;
+        border-radius: 3px;
+      }
+
+      .cart-bag::before {
+        content: "";
+        position: absolute;
+        left: 3px;
+        top: -6px;
+        width: 6px;
+        height: 6px;
+        border: 2px solid #ffffff;
+        border-bottom: 0;
+        border-radius: 6px 6px 0 0;
+      }
+
+      .stat-corner::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 76px;
+        height: 76px;
+        border-top-left-radius: 76px;
+        background: #90cc61;
+        opacity: 0.9;
+      }
+
+      .stat-corner::before {
+        content: "";
+        position: absolute;
+        right: 22px;
+        bottom: 23px;
+        z-index: 1;
+        width: 10px;
+        height: 10px;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        transform: rotate(-45deg);
+      }
+    </style>
+  </head>
+  <body class="font-sans text-ink antialiased">
+    <main class="overflow-hidden">
+      <section class="hero-bg relative min-h-[710px] tablet:min-h-[744px] desktop:min-h-[800px] text-white">
+        <header class="absolute inset-x-0 top-0 z-30 h-[50px] bg-[#16181b]/85 desktop:h-[140px] desktop:bg-transparent">
+          <div class="mx-auto flex h-full max-w-[1140px] items-center justify-between px-4 tablet:px-8 desktop:hidden">
+            <a href="#" class="text-2xl font-black leading-none desktop:text-[42px]">
+              MMO-<span class="text-brand">GS</span>
+            </a>
+
+            <button class="relative h-6 w-6 desktop:hidden" aria-label="Open navigation">
+              <span class="absolute left-1 top-[5px] h-0.5 w-4 bg-white"></span>
+              <span class="absolute left-1 top-[11px] h-0.5 w-4 bg-white"></span>
+              <span class="absolute left-1 top-[17px] h-0.5 w-4 bg-white"></span>
+            </button>
+          </div>
+
+          <div class="hidden h-full desktop:block">
+            <div class="h-[50px] bg-[#111418]/90">
+              <div class="mx-auto flex h-full max-w-[1320px] items-center justify-between px-8 wide:px-0">
+                <div class="flex items-center gap-6 text-sm text-white/95 wide:gap-8">
+                  <a class="flex items-center gap-2 transition hover:text-white" href="#">
+                    <span class="header-dot">S</span>
+                    contact@mmo-gs.com
+                  </a>
+                  <a class="flex items-center gap-2 transition hover:text-white" href="#">
+                    <span class="header-dot">@</span>
+                    info@mmo-gs.com
+                  </a>
+                  <a class="flex items-center gap-2 transition hover:text-white" href="#">
+                    <span class="header-dot">D</span>
+                    MMO-GS#2915
+                  </a>
+                  <a class="flex items-center gap-2 transition hover:text-white" href="#">
+                    <span class="header-dot">T</span>
+                    <strong>321 reviews</strong>
+                    <span>on Trustpilot</span>
+                  </a>
+                </div>
+
+                <div class="flex items-center gap-3 text-sm font-bold text-white">
+                  <span class="header-avatar">EP</span>
+                  <span>Elena Petrova</span>
+                  <span class="ml-4 flex h-5 w-1 flex-col justify-center gap-1" aria-hidden="true">
+                    <span class="h-1 w-1 rounded-full bg-white/80"></span>
+                    <span class="h-1 w-1 rounded-full bg-white/80"></span>
+                    <span class="h-1 w-1 rounded-full bg-white/80"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="h-[90px] bg-[#16181b]/70">
+              <div class="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-5 px-8 wide:gap-8 wide:px-0">
+                <a href="#" class="shrink-0 text-[38px] font-black leading-none wide:text-[42px]">
+                  MMO-<span class="text-brand">GS</span>
+                </a>
+
+                <nav class="flex flex-1 items-center justify-center gap-5 text-base font-bold wide:gap-8 wide:text-lg">
+                  <a class="flex items-center gap-2 whitespace-nowrap text-white transition hover:text-white/80" href="#">Servers <span class="chevron"></span></a>
+                  <a class="whitespace-nowrap text-white transition hover:text-white/80" href="#">WOW Classic</a>
+                  <a class="flex items-center gap-2 whitespace-nowrap text-white transition hover:text-white/80" href="#">Information <span class="chevron"></span></a>
+                  <a class="flex items-center gap-2 whitespace-nowrap text-white transition hover:text-white/80" href="#">Work With Us <span class="chevron"></span></a>
+                  <a class="whitespace-nowrap text-white transition hover:text-white/80" href="#">Blog</a>
+                  <a class="whitespace-nowrap text-white transition hover:text-white/80" href="#">Contacts</a>
+                </nav>
+
+                <div class="flex shrink-0 items-center gap-3 wide:gap-6">
+                  <button class="flex h-[44px] w-[124px] items-center justify-center gap-4 rounded border border-white/35 bg-black/15 text-sm font-bold uppercase tracking-[0.14em] text-white/70 wide:w-[132px]">
+                    <span class="search-icon" aria-hidden="true"></span>
+                    Search
+                  </button>
+                  <button class="flex h-[44px] w-[148px] items-center justify-center gap-3 rounded bg-brand text-sm font-black uppercase tracking-[0.08em] text-white wide:w-[160px] wide:gap-4">
+                    <span class="cart-bag" aria-hidden="true"></span>
+                    Cart
+                    <span class="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-white text-sm font-black text-brand">4</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <img
+          class="hero-character pointer-events-none absolute right-[-380px] top-[160px] z-0 w-[650px] max-w-none opacity-95 tablet:right-[-150px] tablet:top-[132px] tablet:w-[685px] desktop:right-[calc(50%-650px)] desktop:top-[180px] desktop:w-[736px]"
+          src="assets/hero-character.png"
+          alt=""
+        />
+
+        <div class="relative z-10 mx-auto flex min-h-[710px] max-w-[1140px] flex-col px-4 pt-[90px] tablet:min-h-[744px] tablet:px-8 desktop:min-h-[800px] desktop:px-8 desktop:pt-[180px] wide:px-0">
+          <div class="max-w-[500px] desktop:mt-0">
+            <p class="text-base font-bold uppercase tracking-[0.1em] text-white/30">Pre-order info</p>
+            <h1 class="mt-5 max-w-[500px] text-[24px] font-black uppercase leading-[1.18] tablet:text-[40px] tablet:leading-[58px] wide:text-[50px]">
+              <span class="block whitespace-nowrap">Shadowlands Pre-order</span>
+              <span class="block whitespace-nowrap">50-60, November 23</span>
+            </h1>
+            <p class="mt-6 max-w-[500px] text-base leading-[1.6] text-white/90">
+              Normal and Slower Speed leveling packages starting within few hours after launch, Extra Speed leveling
+              package starting directly right after launch and more...
+            </p>
+            <a
+              href="#services"
+              class="mt-10 inline-flex h-[52px] w-full max-w-[288px] items-center justify-center rounded bg-brand px-8 text-base font-black uppercase tracking-[0.05em] text-white transition hover:bg-[#7eb850] tablet:max-w-[260px]"
+            >
+              More Info
+            </a>
+          </div>
+
+          <div class="scrollbar-none -mx-4 mt-8 flex gap-5 overflow-x-auto px-4 pb-8 tablet:-mx-8 tablet:mt-auto tablet:px-8 desktop:mx-0 desktop:gap-8 desktop:px-0 wide:gap-8">
+            <article class="relative h-36 w-72 shrink-0 overflow-hidden rounded-md tablet:h-[180px] tablet:w-[359px]">
+              <img class="absolute inset-0 h-full w-full object-cover" src="assets/hero-bg.jpg" alt="" />
+              <img class="absolute -right-8 top-0 h-full w-[58%] object-cover" src="assets/hero-character.png" alt="" />
+              <div class="absolute inset-0 bg-[#191a1c]/45"></div>
+              <span class="absolute left-4 top-4 rounded-md bg-white px-2 py-1 text-xs font-bold uppercase text-ink tablet:left-6 tablet:top-6">News</span>
+              <h2 class="absolute bottom-8 left-4 max-w-[270px] text-lg font-black uppercase leading-7 tablet:left-6 tablet:max-w-[311px] tablet:text-2xl tablet:leading-[1.4]">
+                <span class="block whitespace-nowrap">Shadowlands Pre-order</span>
+                <span class="block whitespace-nowrap">50-60, November 23</span>
+              </h2>
+              <div class="absolute inset-x-0 bottom-0 h-1 bg-white/70">
+                <div class="h-full w-[73%] bg-brand"></div>
+              </div>
+            </article>
+
+            <article class="relative h-36 w-72 shrink-0 overflow-hidden rounded-md tablet:h-[180px] tablet:w-[359px]">
+              <img class="absolute inset-0 h-full w-full object-cover" src="assets/slide-blackmarket.jpg" alt="" />
+              <div class="absolute inset-0 bg-[#191a1c]/45"></div>
+              <span class="absolute left-4 top-4 rounded-md bg-brand px-2 py-1 text-xs font-bold uppercase text-white tablet:left-6 tablet:top-6">Guide</span>
+              <h2 class="absolute bottom-8 left-4 max-w-[245px] text-xl font-black uppercase leading-7 tablet:left-6 tablet:text-2xl tablet:leading-[1.4]">
+                Black Market on Icecrown
+              </h2>
+              <div class="absolute inset-x-0 bottom-0 h-1 bg-white/30"></div>
+            </article>
+
+            <article class="relative h-36 w-72 shrink-0 overflow-hidden rounded-md tablet:h-[180px] tablet:w-[359px]">
+              <img class="absolute inset-0 h-full w-full object-cover" src="assets/service-pve.jpg" alt="" />
+              <div class="absolute inset-0 bg-[#191a1c]/45"></div>
+              <span class="absolute left-4 top-4 rounded-md bg-brand px-2 py-1 text-xs font-bold uppercase text-white tablet:left-6 tablet:top-6">Hot</span>
+              <h2 class="absolute bottom-8 left-4 max-w-[245px] text-xl font-black uppercase leading-7 tablet:left-6 tablet:text-2xl tablet:leading-[1.4]">
+                Ice Love Event Guide
+              </h2>
+              <div class="absolute inset-x-0 bottom-0 h-1 bg-white/30"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white py-20 desktop:py-[90px]">
+        <div class="mx-auto max-w-[1140px] px-4 tablet:px-8 wide:px-0">
+          <h2 class="text-[28px] font-black uppercase leading-none desktop:text-[40px]">Who we are</h2>
+          <p class="mt-6 max-w-[930px] text-base leading-[1.6] text-ink/90">
+            <strong class="text-brand">MMO-GS</strong> is a team of professionals in MMORPG services, powerleveling,
+            boosting, gold, and so forth to make you satisfied with our large experience and fast delivery!
+          </p>
+
+          <div class="mt-12 grid gap-6 tablet:grid-cols-2 desktop:grid-cols-3 desktop:gap-8">
+            <article class="relative min-h-[190px] overflow-hidden rounded-md bg-white p-8 shadow-soft">
+              <p class="text-[52px] font-black leading-none text-brand desktop:text-[62px]">9 478</p>
+              <p class="mt-6 text-lg leading-7">Completed Orders</p>
+            </article>
+            <article class="stat-corner relative min-h-[190px] overflow-hidden rounded-md bg-white p-8 shadow-soft">
+              <p class="text-[52px] font-black leading-none text-brand desktop:text-[62px]">321</p>
+              <p class="mt-6 text-lg leading-7">
+                Reviews on <a class="text-brand underline" href="#">Trustpilot</a>
+              </p>
+            </article>
+            <article class="stat-corner relative min-h-[190px] overflow-hidden rounded-md bg-white p-8 shadow-soft tablet:col-span-2 desktop:col-span-1">
+              <p class="text-[44px] font-black leading-none desktop:text-[62px]">MMO-<span class="text-brand">GS</span></p>
+              <a class="mt-6 inline-block text-lg leading-7 text-brand underline" href="#">More About Us</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="relative bg-white py-20 desktop:py-[90px]">
+        <div class="rings-bg pointer-events-none absolute -right-[680px] top-32 hidden h-[1358px] w-[1358px] tablet:block"></div>
+        <div class="relative mx-auto max-w-[1140px] px-4 tablet:px-8 wide:px-0">
+          <h2 class="text-[28px] font-black uppercase leading-none desktop:text-[40px]">Our services</h2>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">WoW Classic</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">WoW Shadowlands</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">Kronos</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">Nighthaven</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">Vanilla Plus</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">Stormrage</button>
+            <button class="rounded-md bg-brand px-5 py-3 text-sm font-bold text-white desktop:text-lg">Atlantiss</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">Endless</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">Light's Vengeance</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">Warmane 3.3.5</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">Frosthold</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">TauriWoW / Crystalsong</button>
+            <button class="rounded-md bg-smoke px-5 py-3 text-sm font-bold text-ink/60 desktop:text-lg">Apollo</button>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-8 min-[576px]:grid-cols-2 desktop:grid-cols-3 wide:grid-cols-4">
+            <article class="overflow-hidden rounded-md bg-white shadow-card">
+              <img class="h-[180px] w-full object-cover" src="assets/service-gold.jpg" alt="Gold service" />
+              <div class="p-4">
+                <h3 class="text-lg font-bold">Gold</h3>
+                <a class="mt-6 inline-flex rounded-md bg-brand px-4 py-1 text-sm font-bold uppercase tracking-[0.05em] text-white" href="#">Buy</a>
+              </div>
+            </article>
+            <article class="overflow-hidden rounded-md bg-white shadow-card">
+              <img class="h-[180px] w-full object-cover" src="assets/service-power.jpg" alt="Power-leveling service" />
+              <div class="p-4">
+                <h3 class="text-lg font-bold">Power-Leveling</h3>
+                <a class="mt-6 inline-flex rounded-md bg-brand px-4 py-1 text-sm font-bold uppercase tracking-[0.05em] text-white" href="#">Buy</a>
+              </div>
+            </article>
+            <article class="overflow-hidden rounded-md bg-white shadow-card">
+              <img class="h-[180px] w-full object-cover" src="assets/service-professions.jpg" alt="Professions service" />
+              <div class="p-4">
+                <h3 class="text-lg font-bold">Professions</h3>
+                <a class="mt-6 inline-flex rounded-md bg-brand px-4 py-1 text-sm font-bold uppercase tracking-[0.05em] text-white" href="#">Buy</a>
+              </div>
+            </article>
+            <article class="overflow-hidden rounded-md bg-white shadow-card">
+              <img class="h-[180px] w-full object-cover" src="assets/service-pve.jpg" alt="PVE service" />
+              <div class="p-4">
+                <h3 class="text-lg font-bold">PVE / Gearing / Attunements</h3>
+                <a class="mt-6 inline-flex rounded-md bg-brand px-4 py-1 text-sm font-bold uppercase tracking-[0.05em] text-white" href="#">Buy</a>
+              </div>
+            </article>
+            <article class="overflow-hidden rounded-md bg-white shadow-card">
+              <img class="h-[180px] w-full object-cover" src="assets/service-pvp.jpg" alt="PVP service" />
+              <div class="p-4">
+                <h3 class="text-lg font-bold">PVP / Ranks / Honor</h3>
+                <a class="mt-6 inline-flex rounded-md bg-brand px-4 py-1 text-sm font-bold uppercase tracking-[0.05em] text-white" href="#">Buy</a>
+              </div>
+            </article>
+            <article class="overflow-hidden rounded-md bg-white shadow-card">
+              <img class="h-[180px] w-full object-cover" src="assets/service-accounts.jpg" alt="Accounts service" />
+              <div class="p-4">
+                <h3 class="text-lg font-bold">Accounts / Characters</h3>
+                <a class="mt-6 inline-flex rounded-md bg-brand px-4 py-1 text-sm font-bold uppercase tracking-[0.05em] text-white" href="#">Buy</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-bg py-20 text-white desktop:py-[90px]">
+        <div class="mx-auto max-w-[1140px] px-4 tablet:px-8 wide:px-0">
+          <h2 class="text-[28px] font-black uppercase leading-none desktop:text-[40px]">Why MMO-GS?</h2>
+          <div class="mt-10 grid gap-x-12 gap-y-12 tablet:grid-cols-2 desktop:grid-cols-3">
+            <article>
+              <div class="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-coal text-2xl font-black text-brand">Q</div>
+              <h3 class="mt-6 text-2xl font-bold uppercase">Quick Delivery</h3>
+              <p class="mt-4 text-lg leading-7 text-white/80">We do our best to deliver your order as soon as possible, average time is within an hour once you placed it.</p>
+            </article>
+            <article>
+              <div class="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-coal text-2xl font-black text-brand">$</div>
+              <h3 class="mt-6 text-2xl font-bold uppercase">Fair Price</h3>
+              <p class="mt-4 text-lg leading-7 text-white/80">We offer reasonable prices for our products and provide good discounts to our returning customers.</p>
+            </article>
+            <article>
+              <div class="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-coal text-2xl font-black text-brand">%</div>
+              <h3 class="mt-6 text-2xl font-bold uppercase">100% Hand Made</h3>
+              <p class="mt-4 text-lg leading-7 text-white/80">All of our services are done by real people without using any bots, hacks and exploits.</p>
+            </article>
+            <article>
+              <div class="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-coal text-2xl font-black text-brand">S</div>
+              <h3 class="mt-6 text-2xl font-bold uppercase">Safety & Privacy</h3>
+              <p class="mt-4 text-lg leading-7 text-white/80">Your security is important to us. 24/7 customer support is ready to solve any would-be problems.</p>
+            </article>
+            <article>
+              <div class="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-coal text-2xl font-black text-brand">E</div>
+              <h3 class="mt-6 text-2xl font-bold uppercase">Experience</h3>
+              <p class="mt-4 text-lg leading-7 text-white/80">We have several years worth of experience and improve our services to provide the best quality every day!</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="rings-bg bg-smoke py-20 desktop:py-[90px]">
+        <div class="mx-auto max-w-[1140px] px-4 tablet:px-8 wide:px-0">
+          <div class="text-center">
+            <h2 class="text-[28px] font-black uppercase leading-none desktop:text-[40px]">Testimonials</h2>
+            <p class="mt-5 text-lg leading-7">Trusted by hundreds of our clients</p>
+          </div>
+
+          <div class="mt-10 grid gap-6 tablet:grid-cols-2 desktop:grid-cols-4">
+            <article class="rounded-bl-2xl rounded-br-2xl rounded-tl-md rounded-tr-2xl bg-white p-6 shadow-soft">
+              <p class="text-base leading-[1.6]">Ordered PLing from these guys. Super fast, efficient and sent screenshots the entire way.</p>
+              <h3 class="mt-4 text-lg font-bold text-[#555]">Sampbrockman</h3>
+              <p class="mt-3 text-brand" aria-label="5 stars">*****</p>
+            </article>
+            <article class="rounded-bl-2xl rounded-br-2xl rounded-tl-md rounded-tr-2xl bg-white p-6 shadow-soft">
+              <p class="text-base leading-[1.6]">Ordered a 1-30 and it was done in half the time. Well done and will order again!</p>
+              <h3 class="mt-4 text-lg font-bold text-[#555]">Arnamik</h3>
+              <p class="mt-3 text-brand" aria-label="5 stars">*****</p>
+            </article>
+            <article class="rounded-bl-2xl rounded-br-2xl rounded-tl-md rounded-tr-2xl bg-white p-6 shadow-soft">
+              <p class="text-base leading-[1.6]">Bought gold and received within minutes. Great trustworthy seller.</p>
+              <h3 class="mt-4 text-lg font-bold text-[#555]">retoxx</h3>
+              <p class="mt-3 text-brand" aria-label="5 stars">*****</p>
+            </article>
+            <article class="rounded-bl-2xl rounded-br-2xl rounded-tl-md rounded-tr-2xl bg-white p-6 shadow-soft">
+              <p class="text-base leading-[1.6]">Very good service. Quick with no fuss. Will use this service again for sure.</p>
+              <h3 class="mt-4 text-lg font-bold text-[#555]">Marley</h3>
+              <p class="mt-3 text-brand" aria-label="5 stars">*****</p>
+            </article>
+          </div>
+
+          <div class="mt-10 text-center">
+            <a class="inline-flex h-[52px] w-[228px] items-center justify-center rounded bg-brand px-8 text-base font-black uppercase tracking-[0.05em] text-white" href="#">
+              View All
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white py-20 desktop:py-[90px]">
+        <div class="mx-auto max-w-[1140px] px-4 tablet:px-8 wide:px-0">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="text-[28px] font-black uppercase leading-none desktop:text-[40px]">Blog</h2>
+            <a class="inline-flex h-[42px] items-center justify-center rounded-md border border-brand px-8 text-sm font-bold uppercase tracking-[0.05em] text-brand" href="#">
+              Show All
+            </a>
+          </div>
+
+          <div class="mt-8 grid gap-8 tablet:grid-cols-2 desktop:grid-cols-3">
+            <article>
+              <img class="h-40 w-full rounded-md object-cover desktop:h-[180px]" src="assets/blog-argent.jpg" alt="Argent Dawn guide" />
+              <p class="mt-4 text-sm leading-5 text-[#a0a4a8]">24 Nov 2020</p>
+              <h3 class="mt-3 text-xl font-black uppercase leading-7">WoW Classic: Argent Dawn Reputation Guide</h3>
+              <p class="mt-4 text-base leading-[1.6] text-[#555]">Argent Dawn Camps Argent Dawn's camp locates in Chillwind Camp, Western Plaguelands.</p>
+            </article>
+            <article>
+              <img class="h-40 w-full rounded-md object-cover desktop:h-[180px]" src="assets/blog-shadowlands.jpg" alt="Shadowlands overview" />
+              <p class="mt-4 text-sm leading-5 text-[#a0a4a8]">20 Nov 2020</p>
+              <h3 class="mt-3 text-xl font-black uppercase leading-7">Shadowlands Overview</h3>
+              <p class="mt-4 text-base leading-[1.6] text-[#555]">New Zones Bastion is a heaven ruled by Kyrian Covenant, carrying souls to the Shadowlands.</p>
+            </article>
+            <article class="hidden desktop:block">
+              <img class="h-40 w-full rounded-md object-cover desktop:h-[180px]" src="assets/slide-blackmarket.jpg" alt="Black market guide" />
+              <p class="mt-4 text-sm leading-5 text-[#a0a4a8]">18 Nov 2020</p>
+              <h3 class="mt-3 text-xl font-black uppercase leading-7">Black Market Guide</h3>
+              <p class="mt-4 text-base leading-[1.6] text-[#555]">Useful updates, routes, and tips for better gearing and daily progression.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer class="bg-coal py-10 text-white desktop:py-12">
+        <div class="mx-auto max-w-[1140px] px-4 tablet:px-8 wide:px-0">
+          <div class="flex flex-col gap-8 desktop:flex-row desktop:items-start desktop:justify-between">
+            <a href="#" class="text-[42px] font-black leading-none">
+              MMO-<span class="text-brand">GS</span>
+            </a>
+            <div class="grid grid-cols-2 gap-x-8 gap-y-8 tablet:grid-cols-4 desktop:min-w-[760px]">
+              <div>
+                <h3 class="text-base leading-[1.6] text-white/60">Information</h3>
+                <ul class="mt-5 space-y-3 text-base">
+                  <li><a href="#">F.A.Q.</a></li>
+                  <li><a href="#">Testimonials</a></li>
+                  <li><a href="#">Privacy Policy</a></li>
+                </ul>
+              </div>
+              <div class="tablet:pt-[45px]">
+                <ul class="space-y-3 text-base">
+                  <li><a href="#">Refund Policy</a></li>
+                  <li><a href="#">Terms of Service</a></li>
+                  <li><a href="#">Discounts and Coupons</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-base leading-[1.6] text-white/60">Navigation</h3>
+                <ul class="mt-5 space-y-3 text-base">
+                  <li><a href="#">Servers</a></li>
+                  <li><a href="#">Wow Classic</a></li>
+                  <li><a href="#">Work With Us</a></li>
+                  <li><a href="#">Blog</a></li>
+                  <li><a href="#">Contacts</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-base leading-[1.6] text-white/60">Social</h3>
+                <ul class="mt-5 space-y-3 text-base">
+                  <li><a href="#">Facebook</a></li>
+                  <li><a href="#">Twitter</a></li>
+                  <li><a href="#">Instagram</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="my-8 h-px bg-white/10"></div>
+
+          <div class="flex flex-col gap-8 desktop:flex-row desktop:items-center desktop:justify-between">
+            <div class="grid grid-cols-2 gap-3 text-sm text-white/70 tablet:grid-cols-2 desktop:grid-cols-4">
+              <a class="text-brand underline" href="#">contact@mmo-gs.com</a>
+              <a class="text-brand underline" href="#">info@mmo-gs.com</a>
+              <a class="text-brand underline" href="#">MMO-GS#2915</a>
+              <span><strong class="text-white">321 reviews</strong> on <a class="text-brand underline" href="#">Trustpilot</a></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <img class="h-8 w-auto" src="assets/payments.png" alt="Payment methods" />
+              <img class="h-[23px] w-auto border border-[#333]" src="assets/payment-small-1.png" alt="" />
+              <img class="h-[23px] w-auto border border-[#333]" src="assets/payment-small-2.png" alt="" />
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-row flex-wrap gap-x-8 gap-y-4 text-base text-white/60 tablet:items-center">
+            <p>Copyright All Rights Reserved &copy; 2016-2020</p>
+            <a class="underline" href="#">Privacy Policy</a>
+            <a class="underline" href="#">Sitemap</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
